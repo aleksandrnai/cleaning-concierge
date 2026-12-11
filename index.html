@@ -41,17 +41,23 @@
   .header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
   
   /* ЛОГОТИП */
-  .logo{display:flex;align-items:center;gap:12px}
-  .logo-img{height:46px;width:auto;display:block;object-fit:contain}
-  .logo b{font-size:15px;font-weight:800;letter-spacing:.02em;line-height:1.1;text-transform:uppercase}
+  .logo{display:flex;align-items:center;flex-shrink:0}
+  .logo-img{height:48px;width:auto;display:block;object-fit:contain}
   
+  /* НАВИГАЦИЯ В ШАПКЕ */
+  .nav{display:flex;align-items:center;gap:20px;margin-left:auto;margin-right:20px}
+  .nav a{font-size:13px;font-weight:600;color:var(--muted);transition:color .2s;white-space:nowrap}
+  .nav a:hover{color:#fff}
+  .nav a.accent-link{color:#fff;position:relative}
+  .nav a.accent-link::after{content:"";position:absolute;bottom:-4px;left:0;width:100%;height:2px;background:linear-gradient(135deg,var(--red),var(--orange));border-radius:2px}
+
   .header-cta{
     display:inline-flex;align-items:center;gap:8px;
     padding:9px 16px;border-radius:999px;
     background:linear-gradient(135deg,var(--red),var(--orange));
     font-size:13px;font-weight:700;color:#fff;
     box-shadow:0 8px 24px rgba(255,59,48,.35);white-space:nowrap;
-    transition:transform .15s;
+    transition:transform .15s;flex-shrink:0;
   }
   .header-cta:active{transform:scale(.97)}
 
@@ -76,10 +82,32 @@
   .btn--primary{background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;
     box-shadow:0 12px 30px rgba(255,59,48,.35)}
   .btn--ghost{background:rgba(255,255,255,.05);color:#fff;border:1px solid var(--line)}
-  .trust{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-  .trust div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
-  .trust b{display:block;font-size:20px;font-weight:800;line-height:1}
-  .trust span{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
+  
+  /* ОБНОВЛЕННАЯ ПЛАШКА "НА СВЯЗИ" */
+  .trust-single{
+    margin-top:44px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 24px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+    color:#fff;
+    box-shadow:0 4px 20px rgba(0,0,0,.2);
+  }
+  .trust-single .dot{
+    width:10px;height:10px;border-radius:50%;background:#3ddc84;
+    box-shadow:0 0 10px #3ddc84;
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.7); }
+    70% { box-shadow: 0 0 0 8px rgba(61, 220, 132, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0); }
+  }
 
   /* SECTIONS */
   section.block{padding:56px 0}
@@ -87,7 +115,7 @@
     line-height:1.1;margin-bottom:8px;text-transform:uppercase}
   .section-sub{color:var(--muted);font-size:14px;margin-bottom:24px;max-width:560px}
 
-  /* CARDS GRID (3 key services) */
+  /* CARDS GRID */
   .cards{display:grid;grid-template-columns:1fr;gap:14px}
   @media(min-width:640px){.cards{grid-template-columns:repeat(3,1fr)}}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
@@ -123,7 +151,7 @@
   .footnote{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
     font-size:11.5px;color:var(--muted);line-height:1.5}
 
-  /* SERVICES NOTE (по запросу) */
+  /* SERVICES NOTE */
   .services-note{
     margin: -8px 0 22px;
     padding: 14px 16px;
@@ -136,7 +164,7 @@
     color: var(--muted);
   }
 
-  /* ACCORDION (new services) */
+  /* ACCORDION */
   .accordion{display:grid;grid-template-columns:1fr;gap:12px}
   @media(min-width:640px){.accordion{grid-template-columns:repeat(2,1fr)}}
   .accordion details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -180,14 +208,16 @@
   .footer .brand{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:#fff}
   .footer .brand svg{width:28px;height:28px;flex:0 0 28px}
   .footer .brand b{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
-  .footer .req{margin-top:14px;font-size:12px;line-height:1.6}
   .footer .copy{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:11px}
 
+  /* АДАПТИВ ШАПКИ */
+  @media(max-width:768px){
+    .nav{display:none} 
+    .logo-img{height:36px}
+    .header-cta{padding:8px 12px;font-size:12px}
+  }
   @media(max-width:380px){
     .header .wrap{height:64px}
-    .logo b{font-size:13px}
-    .logo-img{height:38px}
-    .header-cta{padding:8px 12px;font-size:12px}
     .p-row{gap:10px}
     .p-row .val{font-size:13px}
   }
@@ -199,11 +229,18 @@
 <header class="header">
   <div class="wrap">
     <a href="#" class="logo">
-      <!-- ТУТ ПОДКЛЮЧАЕТСЯ ТВОЙ ЛОГОТИП. Файл должен называться logo.png и лежать рядом с index.html -->
+      <!-- ТУТ ПОДКЛЮЧАЕТСЯ ТВОЙ ЛОГОТИП. Файл logo.png должен лежать рядом с index.html -->
       <img src="logo.png" alt="Клининг Консьерж" class="logo-img">
-      <!-- Если на логотипе уже есть текст, этот блок можно удалить, чтобы не было дубля -->
-      <b>Клининг<br>Консьерж</b>
     </a>
+    
+    <!-- МЕНЮ НАВИГАЦИИ -->
+    <nav class="nav">
+      <a href="#price">Прайс</a>
+      <a href="#winter" class="accent-link">Зимний сезон</a>
+      <a href="#summer" class="accent-link">Летний сезон</a>
+      <a href="#all-services">Все услуги</a>
+    </nav>
+
     <a href="tel:+79242150035" class="header-cta">Позвонить</a>
   </div>
 </header>
@@ -218,11 +255,12 @@
       <a href="https://wa.me/79242150035" class="btn btn--primary">Записаться в WhatsApp</a>
       <a href="#price" class="btn btn--ghost">Смотреть цены</a>
     </div>
-    <div class="trust">
-      <div><b><span class="accent">5+</span></b><span>лет опыта</span></div>
-      <div><b><span class="accent">100%</span></b><span>гарантия</span></div>
-      <div><b><span class="accent">24/7</span></b><span>на связи</span></div>
+    
+    <!-- НОВАЯ ПЛАШКА "НА СВЯЗИ" -->
+    <div class="trust-single">
+      <span class="dot"></span> На связи 24/7
     </div>
+    
   </div>
 </section>
 
@@ -254,7 +292,7 @@
   </div>
 </section>
 
-<!-- PRICE (existing) -->
+<!-- PRICE (Основной прайс) -->
 <section class="block" id="price">
   <div class="wrap">
     <h2 class="section-title">Прайс-<span class="accent">лист</span></h2>
@@ -298,17 +336,81 @@
       </div>
     </div>
 
+    <!-- НОВЫЙ БЛОК: МОЙКА ОКОН В ОСНОВНОМ ПРАЙСЕ -->
+    <div class="price-block">
+      <h3>Мойка окон</h3>
+      <p class="note">Остекление и стеклянные витражи</p>
+      <div class="price-rows">
+        <div class="p-row"><div class="main"><div class="name">Внутренние окна</div><div class="desc">На высоту до 2,5 м</div></div><div class="val">от 1 200 ₽</div></div>
+        <div class="p-row"><div class="main"><div class="name">Внешнее остекление</div><div class="desc">Металлоконструкции, витражи, с привлечением альпинистов</div></div><div class="val">по запросу</div></div>
+      </div>
+    </div>
+
     <p class="footnote">* Окончательная стоимость формируется после диагностики мастером на месте и может отличаться от указанной в прайсе.</p>
   </div>
 </section>
 
-<!-- NEW: ALL SERVICES -->
-<section class="block">
+<!-- ЗИМНИЙ СЕЗОН -->
+<section class="block" id="winter">
   <div class="wrap">
-    <h2 class="section-title">Все <span class="accent">услуги</span></h2>
+    <h2 class="section-title">Зимний <span class="accent">сезон</span></h2>
+    <p class="section-sub">Уборка снега, наледи и противогололёдная обработка</p>
+    
+    <div class="price-block">
+      <h3>Высотные и кровельные работы</h3>
+      <div class="price-rows">
+        <div class="p-row"><div class="main"><div class="name">Уборка снега с зенитных фонарей</div><div class="desc">Высотные работы</div></div><div class="val">по запросу</div></div>
+        <div class="p-row"><div class="main"><div class="name">Очистка плоской кровли</div><div class="desc">От снега и наледи</div></div><div class="val">по запросу</div></div>
+        <div class="p-row"><div class="main"><div class="name">Очистка двускатной / трёхскатной кровли</div><div class="desc">От снега и наледи</div></div><div class="val">по запросу</div></div>
+        <div class="p-row"><div class="main"><div class="name">Очистка сосулек с кровли</div></div><div class="val">по запросу</div></div>
+      </div>
+    </div>
+
+    <div class="price-block">
+      <h3>Уборка территории</h3>
+      <div class="price-rows">
+        <div class="p-row"><div class="main"><div class="name">Уборка снега</div><div class="desc">Ручные инструменты</div></div><div class="val">по запросу</div></div>
+        <div class="p-row"><div class="main"><div class="name">Уборка снега</div><div class="desc">Альтернативные методы</div></div><div class="val">по запросу</div></div>
+        <div class="p-row"><div class="main"><div class="name">Противогололёдная обработка</div><div class="desc">Реагентами</div></div><div class="val">по запросу</div></div>
+        <div class="p-row"><div class="main"><div class="name">Вывоз снега самосвалом</div></div><div class="val">по запросу</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЛЕТНИЙ СЕЗОН -->
+<section class="block" id="summer">
+  <div class="wrap">
+    <h2 class="section-title">Летний <span class="accent">сезон</span></h2>
+    <p class="section-sub">Уход за кровлей, газоном и деревьями</p>
+    
+    <div class="price-block">
+      <h3>Кровля и территория</h3>
+      <div class="price-rows">
+        <div class="p-row"><div class="main"><div class="name">Очистка поверхности кровель</div><div class="desc">От листвы, пуха, пыли, грязи</div></div><div class="val">по запросу</div></div>
+        <div class="p-row"><div class="main"><div class="name">Покос травы / сбор травы граблями</div></div><div class="val">по запросу</div></div>
+        <div class="p-row"><div class="main"><div class="name">Погрузка и утилизация скошенной травы</div></div><div class="val">по запросу</div></div>
+      </div>
+    </div>
+
+    <div class="price-block">
+      <h3>Озеленение</h3>
+      <div class="price-rows">
+        <div class="p-row"><div class="main"><div class="name">Формирование кроны растения</div></div><div class="val">по запросу</div></div>
+        <div class="p-row"><div class="main"><div class="name">Уход за деревьями</div></div><div class="val">по запросу</div></div>
+        <div class="p-row"><div class="main"><div class="name">Механическая стрижка газона</div></div><div class="val">по запросу</div></div>
+        <div class="p-row"><div class="main"><div class="name">Уход за газоном</div></div><div class="val">по запросу</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ДРУГИЕ УСЛУГИ (АККОРДЕОН) -->
+<section class="block" id="all-services">
+  <div class="wrap">
+    <h2 class="section-title">Другие <span class="accent">услуги</span></h2>
     <p class="section-sub">Разверни категорию — увидишь полный перечень</p>
 
-    <!-- Блок пояснения -->
     <div class="services-note">
       Часть работ рассчитывается индивидуально — цена зависит от объёма, состояния поверхности, доступа и сезонности. Опишите задачу в WhatsApp или Telegram — пришлём точный расчёт за 15–30 минут.
     </div>
@@ -361,41 +463,6 @@
       </details>
 
       <details>
-        <summary>Мойка окон</summary>
-        <div class="acc-body">
-          <div class="p-row"><div class="main"><div class="name">Внутренние окна</div><div class="desc">На высоту до 2,5 м</div></div><div class="val">по запросу</div></div>
-          <div class="p-row"><div class="main"><div class="name">Внешнее остекление</div><div class="desc">Металлоконструкции, витражи, с альпинистами</div></div><div class="val">по запросу</div></div>
-        </div>
-      </details>
-
-      <details>
-        <summary>Зимний сезон</summary>
-        <div class="acc-body">
-          <div class="p-row"><div class="main"><div class="name">Снег с зенитных фонарей</div><div class="desc">Высотные работы</div></div><div class="val">по запросу</div></div>
-          <div class="p-row"><div class="main"><div class="name">Уборка снега</div><div class="desc">Ручные инструменты</div></div><div class="val">по запросу</div></div>
-          <div class="p-row"><div class="main"><div class="name">Уборка снега</div><div class="desc">Альтернативные методы</div></div><div class="val">по запросу</div></div>
-          <div class="p-row"><div class="main"><div class="name">Плоская кровля</div><div class="desc">Очистка от снега и наледи</div></div><div class="val">по запросу</div></div>
-          <div class="p-row"><div class="main"><div class="name">Двускатная / трёхскатная кровля</div><div class="desc">Очистка от снега и наледи</div></div><div class="val">по запросу</div></div>
-          <div class="p-row"><div class="main"><div class="name">Сосульки с кровли</div></div><div class="val">по запросу</div></div>
-          <div class="p-row"><div class="main"><div class="name">Вывоз снега самосвалом</div></div><div class="val">по запросу</div></div>
-          <div class="p-row"><div class="main"><div class="name">Противогололёдная обработка</div><div class="desc">Реагентами</div></div><div class="val">по запросу</div></div>
-        </div>
-      </details>
-
-      <details>
-        <summary>Летний сезон</summary>
-        <div class="acc-body">
-          <div class="p-row"><div class="main"><div class="name">Очистка кровли</div><div class="desc">Листва, пух, пыль, грязь</div></div><div class="val">по запросу</div></div>
-          <div class="p-row"><div class="main"><div class="name">Покос травы</div><div class="desc">Со сбором граблями</div></div><div class="val">по запросу</div></div>
-          <div class="p-row"><div class="main"><div class="name">Погрузка и утилизация травы</div></div><div class="val">по запросу</div></div>
-          <div class="p-row"><div class="main"><div class="name">Формирование кроны растений</div></div><div class="val">по запросу</div></div>
-          <div class="p-row"><div class="main"><div class="name">Уход за деревьями</div></div><div class="val">по запросу</div></div>
-          <div class="p-row"><div class="main"><div class="name">Механическая стрижка газона</div></div><div class="val">по запросу</div></div>
-          <div class="p-row"><div class="main"><div class="name">Уход за газоном</div></div><div class="val">по запросу</div></div>
-        </div>
-      </details>
-
-      <details>
         <summary>Спецтехника</summary>
         <div class="acc-body">
           <div class="p-row"><div class="main"><div class="name">Погрузчик 1,7 м³</div><div class="desc">Мин. 4 часа + 1 час подачи</div></div><div class="val">по запросу</div></div>
@@ -436,7 +503,7 @@
   </div>
 </div>
 
-<!-- FOOTER -->
+<!-- FOOTER (без реквизитов) -->
 <footer class="footer">
   <div class="wrap">
     <div class="brand">
@@ -450,12 +517,6 @@
         <path d="M50 0C54.8 35.2 64.8 45.2 100 50C64.8 54.8 54.8 64.8 50 100C45.2 64.8 35.2 54.8 0 50C35.2 45.2 45.2 35.2 50 0Z" fill="url(#g2)"/>
       </svg>
       <b>Клининг Консьерж</b>
-    </div>
-
-    <div class="req">
-      <b style="color:#fff">ИП Найко Александр Витальевич</b><br>
-      Тел.: <a href="tel:+79242150035">+7 924 215-00-35</a><br>
-      MAX: <a href="https://max.ru/+79242095109">+7 924 209-51-09</a>
     </div>
 
     <div class="copy">© Клининг Консьерж. Все права защищены.</div>
