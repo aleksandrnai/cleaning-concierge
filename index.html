@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Клининг Консьерж — химчистка мебели и полов</title>
+<title>Клининг Консьерж — химчистка мебели, уборка, высотные работы</title>
+<meta name="description" content="Профессиональная химчистка мебели, ковров, уборка помещений, мойка окон и фасадов, зимнее и летнее содержание территорий. Выезд по городу.">
 <style>
   :root{
     --red:#ff3b30;
@@ -11,240 +12,181 @@
     --bg:#0a0a0a;
     --card:#131313;
     --line:rgba(255,255,255,.10);
-    --text:#ffffff;
+    --text:#fff;
     --muted:#9a9a9a;
-    --radius:22px;
+    --radius:24px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
-    background:var(--bg);
-    color:var(--text);
+    background:var(--bg);color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
-    font-size:16px;
-    line-height:1.5;
-    -webkit-font-smoothing:antialiased;
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
   }
   a{color:inherit;text-decoration:none}
-  img,svg{display:block;max-width:100%}
+  svg{display:block;max-width:100%}
   .wrap{width:100%;max-width:960px;margin:0 auto;padding:0 18px}
+  .accent{
+    background:linear-gradient(135deg,var(--red),var(--orange));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
 
   /* HEADER */
   .header{
     position:sticky;top:0;z-index:50;
-    background:rgba(10,10,10,.82);
-    backdrop-filter:blur(14px);
+    background:rgba(10,10,10,.82);backdrop-filter:blur(14px);
     -webkit-backdrop-filter:blur(14px);
     border-bottom:1px solid var(--line);
   }
-  .header .wrap{
-    display:flex;align-items:center;justify-content:space-between;
-    height:64px;
-  }
-  .logo{display:flex;align-items:center;gap:10px}
-  .logo svg{width:36px;height:36px;filter:drop-shadow(0 0 12px rgba(255,59,48,.4))}
-  .logo b{font-size:15px;font-weight:800;letter-spacing:.02em;line-height:1;text-transform:uppercase}
+  .header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:12px}
+  
+  /* ЛОГОТИП */
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo-img{height:46px;width:auto;display:block;object-fit:contain}
+  .logo b{font-size:15px;font-weight:800;letter-spacing:.02em;line-height:1.1;text-transform:uppercase}
+  
   .header-cta{
     display:inline-flex;align-items:center;gap:8px;
     padding:9px 16px;border-radius:999px;
     background:linear-gradient(135deg,var(--red),var(--orange));
     font-size:13px;font-weight:700;color:#fff;
-    box-shadow:0 8px 24px rgba(255,59,48,.35);
+    box-shadow:0 8px 24px rgba(255,59,48,.35);white-space:nowrap;
     transition:transform .15s;
   }
   .header-cta:active{transform:scale(.97)}
 
   /* HERO */
   .hero{position:relative;padding:64px 0 48px;overflow:hidden;text-align:center}
-  .hero::before{
-    content:"";position:absolute;inset:-40% -20% auto;height:520px;
-    background:radial-gradient(circle at 50% 0,rgba(255,59,48,.25),transparent 60%);
-    pointer-events:none;
-  }
-  .hero::after{
-    content:"";position:absolute;top:20%;right:-10%;
-    width:220px;height:220px;
-    background:radial-gradient(circle,rgba(255,122,0,.18),transparent 70%);
-    pointer-events:none;
-  }
+  .hero::before{content:"";position:absolute;inset:-40% -20% auto;height:520px;
+    background:radial-gradient(circle at 50% 0,rgba(255,59,48,.25),transparent 60%);pointer-events:none}
   .hero .wrap{position:relative}
-  .pill{
-    display:inline-flex;align-items:center;gap:6px;
-    padding:6px 12px;border-radius:999px;
-    border:1px solid var(--line);
-    background:rgba(255,255,255,.04);
-    font-size:11px;font-weight:700;letter-spacing:.14em;
-    text-transform:uppercase;color:#d8d8d8;
-    margin-bottom:18px;
-  }
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.04);
+    font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:#d8d8d8;margin-bottom:18px}
   .pill .dot{width:6px;height:6px;border-radius:50%;background:#3ddc84;box-shadow:0 0 8px #3ddc84}
-  .hero h1{
-    font-size:clamp(30px,7.5vw,52px);
-    line-height:1.02;font-weight:800;letter-spacing:-.02em;
-    text-transform:uppercase;
-    margin-bottom:16px;
-  }
-  .hero h1 .accent{
-    background:linear-gradient(135deg,var(--red),var(--orange));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .hero p.lead{
-    max-width:560px;margin:0 auto 28px;
-    color:var(--muted);font-size:15px;
-  }
-  .cta-row{
-    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
-  }
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    padding:14px 22px;border-radius:14px;
-    font-size:14px;font-weight:700;
-    transition:transform .15s,box-shadow .15s;
-    border:none;cursor:pointer;white-space:nowrap;
-  }
+  .hero h1{font-size:clamp(30px,7.5vw,52px);line-height:1.02;font-weight:800;
+    letter-spacing:-.02em;text-transform:uppercase;margin-bottom:16px}
+  .hero p.lead{max-width:580px;margin:0 auto 28px;color:var(--muted);font-size:15px}
+  .cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 22px;border-radius:14px;font-size:14px;font-weight:700;
+    border:none;cursor:pointer;white-space:nowrap;transition:transform .15s,box-shadow .15s}
   .btn:active{transform:scale(.98)}
-  .btn--primary{
-    background:linear-gradient(135deg,var(--red),var(--orange));
-    color:#fff;box-shadow:0 12px 30px rgba(255,59,48,.35);
-  }
-  .btn--ghost{
-    background:rgba(255,255,255,.05);
-    color:#fff;border:1px solid var(--line);
-  }
-
-  /* TRUST BAR */
-  .trust{
-    margin-top:44px;
-    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
-  }
-  .trust div{
-    background:var(--card);border:1px solid var(--line);
-    border-radius:14px;padding:14px 10px;text-align:center;
-  }
+  .btn--primary{background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;
+    box-shadow:0 12px 30px rgba(255,59,48,.35)}
+  .btn--ghost{background:rgba(255,255,255,.05);color:#fff;border:1px solid var(--line)}
+  .trust{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .trust div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center}
   .trust b{display:block;font-size:20px;font-weight:800;line-height:1}
-  .trust b .accent{
-    background:linear-gradient(135deg,var(--red),var(--orange));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
   .trust span{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
 
-  /* SECTION */
+  /* SECTIONS */
   section.block{padding:56px 0}
-  .section-title{
-    font-size:clamp(22px,5vw,32px);
-    font-weight:800;letter-spacing:-.01em;
-    line-height:1.1;margin-bottom:8px;text-transform:uppercase;
-  }
-  .section-title .accent{
-    background:linear-gradient(135deg,var(--red),var(--orange));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
+  .section-title{font-size:clamp(22px,5vw,32px);font-weight:800;letter-spacing:-.01em;
+    line-height:1.1;margin-bottom:8px;text-transform:uppercase}
   .section-sub{color:var(--muted);font-size:14px;margin-bottom:24px;max-width:560px}
 
-  /* CARDS GRID */
+  /* CARDS GRID (3 key services) */
   .cards{display:grid;grid-template-columns:1fr;gap:14px}
   @media(min-width:640px){.cards{grid-template-columns:repeat(3,1fr)}}
-  .card{
-    background:var(--card);border:1px solid var(--line);
-    border-radius:var(--radius);padding:22px;
-    transition:border-color .2s,transform .2s;
-  }
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+    transition:border-color .2s,transform .2s}
   .card:hover{border-color:rgba(255,59,48,.35);transform:translateY(-2px)}
-  .card .icon{
-    width:44px;height:44px;border-radius:12px;
+  .card .icon{width:44px;height:44px;border-radius:12px;
     background:linear-gradient(135deg,rgba(255,59,48,.18),rgba(255,122,0,.12));
-    border:1px solid rgba(255,59,48,.3);
-    display:flex;align-items:center;justify-content:center;
-    font-size:20px;margin-bottom:14px;
-  }
+    border:1px solid rgba(255,59,48,.3);display:flex;align-items:center;justify-content:center;
+    font-size:20px;margin-bottom:14px}
   .card h3{font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
   .card p{font-size:13px;color:var(--muted);line-height:1.45}
-  .card .price-hint{
-    margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
-    font-size:13px;font-weight:700;
-  }
+  .card .price-hint{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:13px;font-weight:700}
   .card .price-hint span{color:var(--muted);font-weight:500}
 
-  /* PRICE */
-  .price-block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:14px}
-  .price-block h3{
-    display:flex;align-items:center;gap:9px;
-    font-size:14px;font-weight:800;letter-spacing:.08em;
-    text-transform:uppercase;margin-bottom:6px;
-  }
-  .price-block h3::before{
-    content:"";width:10px;height:10px;flex:0 0 10px;border-radius:3px;
-    background:linear-gradient(135deg,var(--red),var(--orange));
-    transform:rotate(45deg);box-shadow:0 0 12px rgba(255,59,48,.5);
-  }
+  /* PRICE BLOCK */
+  .price-block{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;margin-bottom:14px}
+  .price-block h3{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;
+    letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+  .price-block h3::before{content:"";width:10px;height:10px;flex:0 0 10px;border-radius:3px;
+    background:linear-gradient(135deg,var(--red),var(--orange));transform:rotate(45deg);
+    box-shadow:0 0 12px rgba(255,59,48,.5)}
   .price-block .note{font-size:12px;color:var(--muted);margin-bottom:6px}
   .price-rows{margin-top:8px}
-  .p-row{
-    display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
-    padding:11px 0;border-bottom:1px solid var(--line);
-  }
+  .p-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+    padding:11px 0;border-bottom:1px solid var(--line)}
   .p-row:last-child{border-bottom:0;padding-bottom:0}
   .p-row .main{min-width:0;flex:1 1 auto}
   .p-row .name{font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
   .p-row .desc{font-size:12px;color:var(--muted);margin-top:2px}
   .p-row .val{flex:0 0 auto;font-size:14px;font-weight:800;white-space:nowrap}
-  .footnote{
-    margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
-    font-size:11.5px;color:var(--muted);line-height:1.5;
+  .footnote{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:11.5px;color:var(--muted);line-height:1.5}
+
+  /* SERVICES NOTE (по запросу) */
+  .services-note{
+    margin: -8px 0 22px;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--red);
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
   }
+
+  /* ACCORDION (new services) */
+  .accordion{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.accordion{grid-template-columns:repeat(2,1fr)}}
+  .accordion details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;transition:border-color .2s}
+  .accordion details[open]{border-color:rgba(255,59,48,.3)}
+  .accordion summary{list-style:none;cursor:pointer;padding:18px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:14px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;line-height:1.25}
+  .accordion summary::-webkit-details-marker{display:none}
+  .accordion summary::after{content:"+";font-size:20px;font-weight:400;color:var(--muted);
+    transition:transform .2s;flex:0 0 auto;line-height:1}
+  .accordion details[open] summary::after{transform:rotate(45deg);color:var(--red)}
+  .acc-body{padding:0 20px 18px;border-top:1px solid var(--line);margin-top:-1px}
+  .acc-body .p-row:first-child{padding-top:14px}
 
   /* STEPS */
   .steps{display:grid;grid-template-columns:1fr;gap:14px}
   @media(min-width:640px){.steps{grid-template-columns:repeat(2,1fr)}}
-  .step{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:20px;display:flex;gap:14px;
-  }
-  .step .num{
-    flex:0 0 40px;width:40px;height:40px;border-radius:50%;
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;display:flex;gap:14px}
+  .step .num{flex:0 0 40px;width:40px;height:40px;border-radius:50%;
     display:flex;align-items:center;justify-content:center;
     background:linear-gradient(135deg,var(--red),var(--orange));
-    font-weight:800;font-size:15px;
-    box-shadow:0 6px 18px rgba(255,59,48,.35);
-  }
+    font-weight:800;font-size:15px;box-shadow:0 6px 18px rgba(255,59,48,.35)}
   .step h4{font-size:14px;font-weight:800;margin-bottom:4px;text-transform:uppercase;letter-spacing:.03em}
   .step p{font-size:13px;color:var(--muted);line-height:1.45}
 
   /* CTA BANNER */
-  .cta-banner{
-    margin:56px 0;
-    background:
-      radial-gradient(circle at 80% 20%,rgba(255,59,48,.28),transparent 55%),
-      radial-gradient(circle at 10% 100%,rgba(255,122,0,.18),transparent 55%),
-      var(--card);
-    border:1px solid rgba(255,59,48,.25);
-    border-radius:var(--radius);
-    padding:38px 22px;
-    text-align:center;
-  }
-  .cta-banner h2{font-size:clamp(22px,5vw,30px);font-weight:800;text-transform:uppercase;line-height:1.1;margin-bottom:10px}
-  .cta-banner p{color:var(--muted);font-size:14px;margin-bottom:22px;max-width:460px;margin-left:auto;margin-right:auto}
+  .cta-banner{margin:56px 0;
+    background:radial-gradient(circle at 80% 20%,rgba(255,59,48,.28),transparent 55%),
+               radial-gradient(circle at 10% 100%,rgba(255,122,0,.18),transparent 55%),
+               var(--card);
+    border:1px solid rgba(255,59,48,.25);border-radius:var(--radius);
+    padding:38px 22px;text-align:center}
+  .cta-banner h2{font-size:clamp(22px,5vw,30px);font-weight:800;text-transform:uppercase;
+    line-height:1.1;margin-bottom:10px}
+  .cta-banner p{color:var(--muted);font-size:14px;margin:0 auto 22px;max-width:460px}
 
   /* FOOTER */
-  .footer{
-    border-top:1px solid var(--line);
-    padding:32px 0 40px;
-    font-size:12px;color:var(--muted);
-  }
-  .footer .brand{
-    display:flex;align-items:center;gap:10px;margin-bottom:14px;
-    color:#fff;
-  }
-  .footer .brand svg{width:28px;height:28px}
+  .footer{border-top:1px solid var(--line);padding:32px 0 40px;font-size:12px;color:var(--muted)}
+  .footer .brand{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:#fff}
+  .footer .brand svg{width:28px;height:28px;flex:0 0 28px}
   .footer .brand b{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
-  .footer details{margin-top:14px}
-  .footer summary{cursor:pointer;color:#9a9a9a;font-weight:600;font-size:12px;outline:none}
-  .footer details p{margin-top:10px;line-height:1.6;font-size:11px;word-break:break-word}
+  .footer .req{margin-top:14px;font-size:12px;line-height:1.6}
   .footer .copy{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:11px}
 
   @media(max-width:380px){
-    .header .wrap{height:58px}
+    .header .wrap{height:64px}
     .logo b{font-size:13px}
+    .logo-img{height:38px}
     .header-cta{padding:8px 12px;font-size:12px}
     .p-row{gap:10px}
     .p-row .val{font-size:13px}
@@ -253,36 +195,29 @@
 </head>
 <body>
 
-<!-- ============ HEADER ============ -->
+<!-- HEADER -->
 <header class="header">
   <div class="wrap">
     <a href="#" class="logo">
-      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="g1" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#ff3b30"/>
-            <stop offset="1" stop-color="#ff7a00"/>
-          </linearGradient>
-        </defs>
-        <path d="M50 0C54.8 35.2 64.8 45.2 100 50C64.8 54.8 54.8 64.8 50 100C45.2 64.8 35.2 54.8 0 50C35.2 45.2 45.2 35.2 50 0Z" fill="url(#g1)"/>
-      </svg>
+      <!-- ТУТ ПОДКЛЮЧАЕТСЯ ТВОЙ ЛОГОТИП. Файл должен называться logo.png и лежать рядом с index.html -->
+      <img src="logo.png" alt="Клининг Консьерж" class="logo-img">
+      <!-- Если на логотипе уже есть текст, этот блок можно удалить, чтобы не было дубля -->
       <b>Клининг<br>Консьерж</b>
     </a>
-    <a href="tel:+70000000000" class="header-cta">Позвонить</a>
+    <a href="tel:+79242150035" class="header-cta">Позвонить</a>
   </div>
 </header>
 
-<!-- ============ HERO ============ -->
+<!-- HERO -->
 <section class="hero">
   <div class="wrap">
     <div class="pill"><span class="dot"></span> Принимаем заявки ежедневно</div>
     <h1>Химчистка<br><span class="accent">мебели и полов</span><br>с выездом на дом</h1>
-    <p class="lead">Профессиональное оборудование, безопасные средства, гарантия результата. Работаем с мягкой мебелью, кожей и напольными покрытиями.</p>
+    <p class="lead">Профессиональное оборудование, безопасные средства, гарантия результата. Мягкая мебель, кожа, ковры, полы, окна, фасады и сезонные работы.</p>
     <div class="cta-row">
-      <a href="https://wa.me/70000000000" class="btn btn--primary">Записаться в WhatsApp</a>
+      <a href="https://wa.me/79242150035" class="btn btn--primary">Записаться в WhatsApp</a>
       <a href="#price" class="btn btn--ghost">Смотреть цены</a>
     </div>
-
     <div class="trust">
       <div><b><span class="accent">5+</span></b><span>лет опыта</span></div>
       <div><b><span class="accent">100%</span></b><span>гарантия</span></div>
@@ -291,12 +226,11 @@
   </div>
 </section>
 
-<!-- ============ SERVICES ============ -->
+<!-- 3 KEY SERVICES -->
 <section class="block">
   <div class="wrap">
     <h2 class="section-title">Что мы <span class="accent">делаем</span></h2>
-    <p class="section-sub">Три направления — от мягкого дивана до промышленных полов</p>
-
+    <p class="section-sub">Основные направления — от мягкого дивана до промышленных полов</p>
     <div class="cards">
       <div class="card">
         <div class="icon">🛋️</div>
@@ -320,13 +254,12 @@
   </div>
 </section>
 
-<!-- ============ PRICE ============ -->
+<!-- PRICE (existing) -->
 <section class="block" id="price">
   <div class="wrap">
     <h2 class="section-title">Прайс-<span class="accent">лист</span></h2>
     <p class="section-sub">Итоговая стоимость — после диагностики мастером на месте</p>
 
-    <!-- Мягкая мебель -->
     <div class="price-block">
       <h3>Химчистка мягкой мебели</h3>
       <p class="note">Цена зависит от степени загрязнения и материала</p>
@@ -344,7 +277,6 @@
       </div>
     </div>
 
-    <!-- Кожа -->
     <div class="price-block">
       <h3>Химчистка кожаных изделий</h3>
       <p class="note">Включает очистку, питание кожи, защиту</p>
@@ -356,7 +288,6 @@
       </div>
     </div>
 
-    <!-- Полы -->
     <div class="price-block">
       <h3>Химчистка напольного покрытия</h3>
       <p class="note">Глубокая размывка керамической плитки, каменных полов, линолеума</p>
@@ -371,51 +302,145 @@
   </div>
 </section>
 
-<!-- ============ STEPS ============ -->
+<!-- NEW: ALL SERVICES -->
 <section class="block">
   <div class="wrap">
-    <h2 class="section-title">Как <span class="accent">работаем</span></h2>
-    <p class="section-sub">От заявки до результата — четыре простых шага</p>
+    <h2 class="section-title">Все <span class="accent">услуги</span></h2>
+    <p class="section-sub">Разверни категорию — увидишь полный перечень</p>
 
-    <div class="steps">
-      <div class="step">
-        <div class="num">1</div>
-        <div><h4>Заявка</h4><p>Пишешь в мессенджер или звонишь, описываешь задачу.</p></div>
-      </div>
-      <div class="step">
-        <div class="num">2</div>
-        <div><h4>Расчёт</h4><p>Мастер уточняет детали и называет предварительную цену.</p></div>
-      </div>
-      <div class="step">
-        <div class="num">3</div>
-        <div><h4>Выезд</h4><p>Приезжаем в удобное время со своим оборудованием и средствами.</p></div>
-      </div>
-      <div class="step">
-        <div class="num">4</div>
-        <div><h4>Результат</h4><p>Принимаешь работу. Итоговая стоимость — после диагностики на месте.</p></div>
-      </div>
+    <!-- Блок пояснения -->
+    <div class="services-note">
+      Часть работ рассчитывается индивидуально — цена зависит от объёма, состояния поверхности, доступа и сезонности. Опишите задачу в WhatsApp или Telegram — пришлём точный расчёт за 15–30 минут.
+    </div>
+
+    <div class="accordion">
+
+      <details>
+        <summary>Химчистка ковровых покрытий</summary>
+        <div class="acc-body">
+          <div class="p-row"><div class="main"><div class="name">Ковролин</div><div class="desc">Объём определяется заказчиком</div></div><div class="val">по запросу</div></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Шторы и жалюзи</summary>
+        <div class="acc-body">
+          <div class="p-row"><div class="main"><div class="name">Шторы / занавески</div><div class="desc">Химчистка текстиля</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Жалюзи</div><div class="desc">Химчистка ламелей</div></div><div class="val">по запросу</div></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Чистка светильников</summary>
+        <div class="acc-body">
+          <div class="p-row"><div class="main"><div class="name">Светильник</div><div class="desc">Влажная протирка колпака снаружи и внутри</div></div><div class="val">по запросу</div></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Генеральная уборка</summary>
+        <div class="acc-body">
+          <div class="p-row"><div class="main"><div class="name">Уборка помещений</div><div class="desc">До и после мероприятий</div></div><div class="val">по запросу</div></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Уборка после ремонта</summary>
+        <div class="acc-body">
+          <div class="p-row"><div class="main"><div class="name">Помещения и территория</div><div class="desc">После ремонта, реконструкции, строительства</div></div><div class="val">по запросу</div></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Фасады и высотные работы</summary>
+        <div class="acc-body">
+          <div class="p-row"><div class="main"><div class="name">Мойка фасадов зданий</div><div class="desc">Включая козырьки и домовые знаки</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Мойка фасадных вывесок</div><div class="desc">С привлечением альпинистов</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Плиточное покрытие фасадов</div><div class="desc">Парапеты, ограждения, заборы</div></div><div class="val">по запросу</div></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Мойка окон</summary>
+        <div class="acc-body">
+          <div class="p-row"><div class="main"><div class="name">Внутренние окна</div><div class="desc">На высоту до 2,5 м</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Внешнее остекление</div><div class="desc">Металлоконструкции, витражи, с альпинистами</div></div><div class="val">по запросу</div></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Зимний сезон</summary>
+        <div class="acc-body">
+          <div class="p-row"><div class="main"><div class="name">Снег с зенитных фонарей</div><div class="desc">Высотные работы</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Уборка снега</div><div class="desc">Ручные инструменты</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Уборка снега</div><div class="desc">Альтернативные методы</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Плоская кровля</div><div class="desc">Очистка от снега и наледи</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Двускатная / трёхскатная кровля</div><div class="desc">Очистка от снега и наледи</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Сосульки с кровли</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Вывоз снега самосвалом</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Противогололёдная обработка</div><div class="desc">Реагентами</div></div><div class="val">по запросу</div></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Летний сезон</summary>
+        <div class="acc-body">
+          <div class="p-row"><div class="main"><div class="name">Очистка кровли</div><div class="desc">Листва, пух, пыль, грязь</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Покос травы</div><div class="desc">Со сбором граблями</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Погрузка и утилизация травы</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Формирование кроны растений</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Уход за деревьями</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Механическая стрижка газона</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Уход за газоном</div></div><div class="val">по запросу</div></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Спецтехника</summary>
+        <div class="acc-body">
+          <div class="p-row"><div class="main"><div class="name">Погрузчик 1,7 м³</div><div class="desc">Мин. 4 часа + 1 час подачи</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Погрузчик 2 м³</div><div class="desc">Мин. 4 часа + 1 час подачи</div></div><div class="val">по запросу</div></div>
+          <div class="p-row"><div class="main"><div class="name">Погрузчик 3 м³</div><div class="desc">Мин. 4 часа + 1 час подачи</div></div><div class="val">по запросу</div></div>
+        </div>
+      </details>
+
     </div>
   </div>
 </section>
 
-<!-- ============ CTA ============ -->
+<!-- STEPS -->
+<section class="block">
+  <div class="wrap">
+    <h2 class="section-title">Как <span class="accent">работаем</span></h2>
+    <p class="section-sub">От заявки до результата — четыре простых шага</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div><h4>Заявка</h4><p>Пишешь в мессенджер или звонишь, описываешь задачу.</p></div></div>
+      <div class="step"><div class="num">2</div><div><h4>Расчёт</h4><p>Мастер уточняет детали и называет предварительную цену.</p></div></div>
+      <div class="step"><div class="num">3</div><div><h4>Выезд</h4><p>Приезжаем в удобное время со своим оборудованием и средствами.</p></div></div>
+      <div class="step"><div class="num">4</div><div><h4>Результат</h4><p>Принимаешь работу. Итоговая стоимость — после диагностики на месте.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
 <div class="wrap">
   <div class="cta-banner">
     <h2>Готовы приехать</h2>
     <p>Оставь заявку — уточним детали, назовём цену и подберём удобное время</p>
     <div class="cta-row">
-      <a href="https://wa.me/70000000000" class="btn btn--primary">WhatsApp</a>
-      <a href="https://t.me/username" class="btn btn--ghost">Telegram</a>
-      <a href="tel:+70000000000" class="btn btn--ghost">Позвонить</a>
+      <a href="https://wa.me/79242150035" class="btn btn--primary">WhatsApp</a>
+      <a href="https://t.me/+79242150035" class="btn btn--ghost">Telegram</a>
+      <a href="https://max.ru/+79242095109" class="btn btn--ghost">MAX</a>
+      <a href="tel:+79242150035" class="btn btn--ghost">Позвонить</a>
     </div>
   </div>
 </div>
 
-<!-- ============ FOOTER ============ -->
+<!-- FOOTER -->
 <footer class="footer">
   <div class="wrap">
     <div class="brand">
-      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <linearGradient id="g2" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
             <stop offset="0" stop-color="#ff3b30"/>
@@ -427,20 +452,11 @@
       <b>Клининг Консьерж</b>
     </div>
 
-    <details>
-      <summary>Реквизиты</summary>
-      <p>
-        ИП НАЙКО АЛЕКСАНДР ВИТАЛЬЕВИЧ<br>
-        ИНН: 272514003910<br>
-        ОГРНИП: 326270000032711<br>
-        Расчётный счёт: 40802 810 1 7071 0006676<br>
-        ДАЛЬНЕВОСТОЧНЫЙ БАНК ПАО СБЕРБАНК<br>
-        БИК: 040813608<br>
-        Корсчёт: 30101 810 6 0000 0000608<br>
-        ИНН: 7707083893<br>
-        КПП: 272143001
-      </p>
-    </details>
+    <div class="req">
+      <b style="color:#fff">ИП Найко Александр Витальевич</b><br>
+      Тел.: <a href="tel:+79242150035">+7 924 215-00-35</a><br>
+      MAX: <a href="https://max.ru/+79242095109">+7 924 209-51-09</a>
+    </div>
 
     <div class="copy">© Клининг Консьерж. Все права защищены.</div>
   </div>
