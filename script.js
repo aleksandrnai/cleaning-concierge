@@ -18,6 +18,35 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }
 
+  // Mobile menu
+  const navToggle = document.querySelector('.nav-toggle');
+  const nav = document.querySelector('.header .nav');
+  if (header && navToggle && nav) {
+    const setMenu = (open) => {
+      header.classList.toggle('menu-open', open);
+      document.body.classList.toggle('menu-open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    };
+    navToggle.addEventListener('click', () => {
+      setMenu(!header.classList.contains('menu-open'));
+    });
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setMenu(false);
+    });
+    document.addEventListener('click', (e) => {
+      if (!header.classList.contains('menu-open')) return;
+      if (e.target.closest('.nav') || e.target.closest('.nav-toggle')) return;
+      setMenu(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 980) setMenu(false);
+    });
+  }
+
   // Spotlight
   const spotlightElements = document.querySelectorAll('.card, .price-block, .step, .calc-selector, .calc-summary-card');
   spotlightElements.forEach(el => {
