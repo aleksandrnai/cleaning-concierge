@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор стоимости — Клининг Консьерж</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="description" content="Онлайн-калькулятор стоимости химчистки мебели, ковров, полов и мойки окон. Соберите смету за минуту.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="summer-sun"></div>
+<canvas id="particles-canvas"></canvas>
+
+<header class="header" id="main-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Клининг Консьерж" class="logo-img">
+    </a>
+    <nav class="nav">
+      <a href="price.html">Услуги и цены</a>
+      <a href="calculator.html">Калькулятор</a>
+      <a href="winter.html">Зимний сезон</a>
+      <a href="summer.html">Летний сезон</a>
+      <a href="#cta">Оставить заявку</a>
+    </nav>
+    <button type="button" class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="page-head reveal">
+  <div class="wrap">
+    <h1 class="section-title">Калькулятор <span class="accent">стоимости</span></h1>
+    <p class="section-sub">Выберите категорию, укажите количество услуг — смета соберётся справа автоматически</p>
+  </div>
+</div>
+
+<section class="block reveal" id="calculator" style="padding-top:10px">
+  <div class="wrap">
+    <div class="calc-layout">
+      <div class="calc-selector">
+        <div class="calc-tabs" id="calc-tabs">
+          <button type="button" class="calc-tab active" data-cat="soft">Мягкая мебель</button>
+          <button type="button" class="calc-tab" data-cat="leather">Кожаные изделия</button>
+          <button type="button" class="calc-tab" data-cat="floors">Полы (м²)</button>
+          <button type="button" class="calc-tab" data-cat="windows">Мойка окон</button>
+        </div>
+        <div class="calc-cat-pane active" data-pane="soft"></div>
+        <div class="calc-cat-pane" data-pane="leather"></div>
+        <div class="calc-cat-pane" data-pane="floors"></div>
+        <div class="calc-cat-pane" data-pane="windows"></div>
+      </div>
+
+      <div class="calc-summary-card">
+        <h3>Ваш расчёт</h3>
+        <div class="sum-list" id="sum-list">
+          <div class="sum-empty">Пока ничего не выбрано. Нажмите «+» напротив нужной услуги слева.</div>
+        </div>
+        <div class="sum-total-block">
+          <div class="sum-total-label">Предварительная стоимость</div>
+          <div class="sum-total" id="calc-total"><span class="ot">ОТ</span><span id="calc-total-value">0</span> ₽</div>
+        </div>
+        <div class="sum-buttons">
+          <a href="#" target="_blank" rel="noopener" class="btn btn--primary" id="calc-wa">Отправить расчёт в WhatsApp</a>
+          <a href="https://t.me/+79242150035" target="_blank" rel="noopener" class="btn btn--tg" id="calc-tg">Отправить расчёт в Telegram</a>
+          <button type="button" class="btn btn--ghost" id="calc-reset">Сбросить всё</button>
+        </div>
+        <p class="calc-note">* Расчёт предварительный. Точная стоимость определяется мастером после осмотра. Услуги «по запросу» — уточняйте в мессенджерах.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap reveal" id="cta">
+  <div class="cta-banner">
+    <h2>Оставить заявку</h2>
+    <p>Выберите удобный мессенджер — мы ответим в течение 15 минут, уточним детали, назовём цену и подберём удобное время.</p>
+    <div class="cta-row">
+      <a href="https://wa.me/79242150035" target="_blank" rel="noopener" class="btn btn--ghost">WhatsApp</a>
+      <a href="https://t.me/+79242150035" target="_blank" rel="noopener" class="btn btn--tg">Telegram</a>
+      <a href="https://max.ru/+79242095109" target="_blank" rel="noopener" class="btn btn--ghost">MAX</a>
+      <a href="tel:+79242150035" class="btn btn--ghost">Позвонить</a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="g2" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#ff3b30"/>
+            <stop offset="1" stop-color="#ff7a00"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 0C54.8 35.2 64.8 45.2 100 50C64.8 54.8 54.8 64.8 50 100C45.2 64.8 35.2 54.8 0 50C35.2 45.2 45.2 35.2 50 0Z" fill="url(#g2)"/>
+      </svg>
+      <b>Клининг Консьерж</b>
+    </div>
+    <div class="footer-contact">
+      Почта: <a href="mailto:cleaning.concierge@mail.ru">cleaning.concierge@mail.ru</a>
+    </div>
+    <div class="copy">© Клининг Консьерж. Все права защищены.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зимний сезон — уборка снега — Клининг Консьерж</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="description" content="Зимний сезон: уборка снега с кровли, зенитных фонарей, сосулек, вывоз снега самосвалом, противогололёдная обработка.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="season-winter">
+
+<div class="snowdrift"></div>
+<canvas id="particles-canvas"></canvas>
+
+<header class="header" id="main-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">
+      <img src="logo.png" alt="Клининг Консьерж" class="logo-img">
+    </a>
+    <nav class="nav">
+      <a href="price.html">Услуги и цены</a>
+      <a href="calculator.html">Калькулятор</a>
+      <a href="winter.html">Зимний сезон</a>
+      <a href="summer.html">Летний сезон</a>
+      <a href="#cta">Оставить заявку</a>
+    </nav>
+    <button type="button" class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="page-head reveal">
+  <div class="wrap">
+    <h1 class="section-title">Зимний <span class="accent">сезон</span></h1>
+    <p class="section-sub">Уборка снега, наледи и противогололёдная обработка</p>
+  </div>
+</div>
+
+<section class="block reveal" style="padding-top:10px">
+  <div class="wrap">
+    <div class="price-block">
+      <h3>Высотные и кровельные работы</h3>
+      <div class="price-rows">
+        <div class="p-row"><div class="main"><div class="name">Уборка снега с зенитных фонарей</div><div class="desc">Высотные работы</div></div><div class="val">по запросу</div></div>
+        <div class="p-row"><div class="main"><div class="name">Очистка плоской кровли</div><div class="desc">От снега и наледи</div></div><div class="val">по запросу</div></div>
+        <div class="p-row"><div class="main"><div class="name">Очистка двускатной / трёхскатной кровли</div><div class="desc">От снега и наледи</div></div><div class="val">по запросу</div></div>
+        <div class="p-row"><div class="main"><div class="name">Очистка сосулек с кровли</div></div><div class="val">по запросу</div></div>
+      </div>
+    </div>
+
+    <div class="price-block">
+      <h3>Уборка территории</h3>
+      <div class="price-rows">
+        <div class="p-row"><div class="main"><div class="name">Уборка снега</div><div class="desc">Ручные инструменты</div></div><div class="val">по запросу</div></div>
+        <div class="p-row"><div class="main"><div class="name">Уборка снега</div><div class="desc">Альтернативные методы</div></div><div class="val">по запросу</div></div>
+        <div class="p-row"><div class="main"><div class="name">Противогололёдная обработка</div><div class="desc">Реагентами</div></div><div class="val">по запросу</div></div>
+        <div class="p-row"><div class="main"><div class="name">Вывоз снега самосвалом</div></div><div class="val">по запросу</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap reveal" id="cta">
+  <div class="cta-banner">
+    <h2>Оставить заявку</h2>
+    <p>Выберите удобный мессенджер — мы ответим в течение 15 минут, уточним детали, назовём цену и подберём удобное время.</p>
+    <div class="cta-row">
+      <a href="https://wa.me/79242150035" target="_blank" rel="noopener" class="btn btn--ghost">WhatsApp</a>
+      <a href="https://t.me/+79242150035" target="_blank" rel="noopener" class="btn btn--tg">Telegram</a>
+      <a href="https://max.ru/+79242095109" target="_blank" rel="noopener" class="btn btn--ghost">MAX</a>
+      <a href="tel:+79242150035" class="btn btn--ghost">Позвонить</a>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="g2" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#ff3b30"/>
+            <stop offset="1" stop-color="#ff7a00"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 0C54.8 35.2 64.8 45.2 100 50C64.8 54.8 54.8 64.8 50 100C45.2 64.8 35.2 54.8 0 50C35.2 45.2 45.2 35.2 50 0Z" fill="url(#g2)"/>
+      </svg>
+      <b>Клининг Консьерж</b>
+    </div>
+    <div class="footer-contact">
+      Почта: <a href="mailto:cleaning.concierge@mail.ru">cleaning.concierge@mail.ru</a>
+    </div>
+    <div class="copy">© Клининг Консьерж. Все права защищены.</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
