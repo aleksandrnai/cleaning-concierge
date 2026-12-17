@@ -343,6 +343,16 @@ document.addEventListener("DOMContentLoaded", function() {
       formError.hidden = !message;
     }
 
+    // Синхронизация номера из поля (на случай автозаполнения браузера без события input)
+    function syncPhoneFromInput() {
+      if (!phoneInput) return;
+      const digits = normalizePhone(phoneInput.value);
+      if (digits !== phoneDigits) {
+        phoneDigits = digits;
+        phoneInput.value = formatPhone(phoneDigits);
+      }
+    }
+
     function resetModalViews() {
       showFormError('');
       if (phoneError) phoneError.hidden = true;
@@ -408,6 +418,7 @@ document.addEventListener("DOMContentLoaded", function() {
       if (!link) return;
       link.addEventListener('click', (e) => {
         const messenger = link.dataset.messenger;
+        syncPhoneFromInput();
 
         if (sendMode === 'us' && phoneDigits.length !== 11) {
           e.preventDefault();
@@ -459,6 +470,7 @@ document.addEventListener("DOMContentLoaded", function() {
     if (requestForm) {
       requestForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        syncPhoneFromInput();
 
         if (phoneDigits.length !== 11) {
           if (phoneError) phoneError.hidden = false;

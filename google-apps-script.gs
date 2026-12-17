@@ -13,8 +13,9 @@
  *     → Развернуть → скопировать URL, заканчивающийся на /exec.
  *  5. Вставить этот URL в script.js в константу APPS_SCRIPT_URL.
  *
- * ВАЖНО: после изменения кода создавайте «Новое развёртывание» (или обновляйте существующее),
- * иначе Google продолжит отдавать старую версию скрипта.
+ * ВАЖНО: после изменения кода создавайте «Новое развёртывание» (или обновляйте существующее):
+ *   Развернуть → Управление развёртываниями → ✎ (изменить) → Версия: «Новая версия» → Развернуть.
+ * Иначе Google продолжит отдавать старую версию скрипта (URL /exec при этом останется тот же).
  */
 
 const SHEET_ID = '135yGVPIUkNJbC2rMk9B7aD9NlfOat4LJ6CDWyFq49uo'; // таблица «Заявки — Клининг Консьерж»
@@ -44,15 +45,20 @@ function doPost(e) {
     const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_NAME);
     if (!sheet) throw new Error('Лист "' + SHEET_NAME + '" не найден');
 
+    // Префикс-апостроф заставляет таблицу сохранить значение как ТЕКСТ.
+    // Без него «+7 (924) 215-00-35» и строки расчёта, начинающиеся с «-»,
+    // Google Таблица воспринимает как формулы и показывает #ERROR!.
+    const cell = (value) => "'" + String(value == null ? '' : value);
+
     sheet.appendRow([
-      Utilities.formatDate(new Date(), 'Europe/Moscow', 'dd.MM.yyyy HH:mm'),
-      name,
-      phone,
-      estimate,
-      total,
-      comment,
-      page,
-      'Новая'
+      cell(Utilities.formatDate(new Date(), 'Europe/Moscow', 'dd.MM.yyyy HH:mm')),
+      cell(name),
+      cell(phone),
+      cell(estimate),
+      cell(total),
+      cell(comment),
+      cell(page),
+      cell('Новая')
     ]);
 
     if (NOTIFY_EMAIL) {
