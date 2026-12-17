@@ -177,7 +177,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     // Приём заявок: Google Apps Script + Google Таблица.
     // URL веб-приложения: Развернуть → Новое развёртывание → Веб-приложение → ссылка, заканчивающаяся на /exec
-    const APPS_SCRIPT_URL = '';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzZdUYsuT7WemC_oUvK-FBzfOVslDCQqTLmUuKfVz3f75V9jJKVDLdjLgCccTvqr1Zw/exec';
     // Должен совпадать с константой TOKEN в google-apps-script.gs
     const REQUEST_TOKEN = 'cleanconcierge-2026';
 
