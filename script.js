@@ -147,19 +147,29 @@ document.addEventListener("DOMContentLoaded", function() {
     const resetBtn = document.getElementById('calc-reset');
     const sendSelfBtn = document.getElementById('calc-send-self');
     const sendUsBtn = document.getElementById('calc-send-us');
-    const selfPanel = document.getElementById('calc-self-panel');
-    const usPanel = document.getElementById('calc-us-panel');
-    const selfWa = document.getElementById('calc-self-wa');
-    const selfTg = document.getElementById('calc-self-tg');
-    const usWa = document.getElementById('calc-us-wa');
-    const usTg = document.getElementById('calc-us-tg');
+    const modal = document.getElementById('calc-modal');
+    const modalTitle = document.getElementById('calc-modal-title');
+    const modalSub = document.getElementById('calc-modal-sub');
+    const modalNote = document.getElementById('calc-modal-note');
+    const modalPhone = document.getElementById('calc-modal-phone');
+    const modalCloseEls = document.querySelectorAll('[data-modal-close]');
+    const waLink = document.getElementById('calc-send-wa');
+    const tgLink = document.getElementById('calc-send-tg');
+    const maxLink = document.getElementById('calc-send-max');
+    const emailLink = document.getElementById('calc-send-email');
     const phoneInput = document.getElementById('calc-phone');
     const phoneError = document.getElementById('calc-phone-error');
+    const toastEl = document.getElementById('calc-toast');
 
     const SITE_URL = 'https://cleaning-concierge.ru';
     const CONTACT_WA = '79242150035';
-    const CONTACT_TG = 'https://t.me/+79242150035';
+    const CONTACT_TG = 'https://t.me/+79242150035';   // чат по номеру телефона
+    const CONTACT_MAX = 'https://max.ru/+79242095109';
+    const CONTACT_EMAIL = 'cleaning.concierge@mail.ru';
     let phoneDigits = '';
+    let sendMode = 'self'; // 'self' — отправить себе, 'us' — отправить нам
+    let lastFocused = null;
+    let toastTimer = null;
 
     function formatNum(n) { return n.toLocaleString('ru-RU'); }
 
@@ -241,14 +251,28 @@ document.addEventListener("DOMContentLoaded", function() {
       return out;
     }
 
-    function refreshSendLinks(selected, total) {
-      const selfText = buildSelfText(selected, total);
-      if (selfWa) selfWa.href = `https://wa.me/?text=${encodeURIComponent(selfText + '\n\n' + SITE_URL)}`;
-      if (selfTg) selfTg.href = `https://t.me/share/url?url=${encodeURIComponent(SITE_URL)}&text=${encodeURIComponent(selfText)}`;
+    function buildSendTexts() {
+      const { selected, total } = collect();
+      return {
+        selfText: buildSelfText(selected, total),
+        usText: buildUsText(selected, total, formatPhone(phoneDigits))
+      };
+    }
 
-      const usText = buildUsText(selected, total, formatPhone(phoneDigits));
-      if (usWa) usWa.href = `https://wa.me/${CONTACT_WA}?text=${encodeURIComponent(usText)}`;
-      if (usTg) usTg.href = `https://t.me/share/url?url=${encodeURIComponent(CONTACT_TG)}&text=${encodeURIComponent(usText)}`;
+    function refreshSendLinks() {
+      const { selfText, usText } = buildSendTexts();
+
+      if (sendMode === 'self') {
+        if (waLink) waLink.href = `https://wa.me/?text=${encodeURIComponent(selfText + '\n\n' + SITE_URL)}`;
+        if (tgLink) tgLink.href = `https://t.me/share/url?url=${encodeURIComponent(SITE_URL)}&text=${encodeURIComponent(selfText)}`;
+        if (maxLink) maxLink.href = 'https://max.ru/';
+        if (emailLink) emailLink.href = `mailto:?subject=${encodeURIComponent('Расчёт стоимости услуг — Клининг Консьерж')}&body=${encodeURIComponent(selfText)}`;
+      } else {
+        if (waLink) waLink.href = `https://wa.me/${CONTACT_WA}?text=${encodeURIComponent(usText)}`;
+        if (tgLink) tgLink.href = CONTACT_TG;
+        if (maxLink) maxLink.href = CONTACT_MAX;
+        if (emailLink) emailLink.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Заявка с калькулятора — Клининг Консьерж')}&body=${encodeURIComponent(usText)}`;
+      }
     }
 
     function updateSummary() {
@@ -266,43 +290,109 @@ document.addEventListener("DOMContentLoaded", function() {
       }
 
       totalValue.textContent = formatNum(total);
-      refreshSendLinks(selected, total);
+      refreshSendLinks();
     }
 
-    function togglePanel(panel, btn) {
-      if (!panel || !btn) return;
-      const isOpen = panel.classList.toggle('is-open');
-      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    function copyToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        return;
+      }
+      fallbackCopy(text);
     }
 
-    if (sendSelfBtn) {
-      sendSelfBtn.addEventListener('click', () => togglePanel(selfPanel, sendSelfBtn));
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      ta.remove();
     }
 
-    if (sendUsBtn) {
-      sendUsBtn.addEventListener('click', () => {
-        togglePanel(usPanel, sendUsBtn);
-        if (usPanel && usPanel.classList.contains('is-open') && phoneInput) phoneInput.focus();
-      });
+    function showToast(message) {
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 7000);
     }
+
+    function openSendModal(mode) {
+      if (!modal) return;
+      sendMode = mode;
+      lastFocused = document.activeElement;
+
+      if (modalTitle) modalTitle.textContent = mode === 'us' ? 'Отправить расчёт нам' : 'Отправить расчёт себе';
+      if (modalSub) modalSub.textContent = mode === 'us'
+        ? 'Укажите телефон и выберите, куда отправить расчёт.'
+        : 'Выберите мессенджер, в который отправить готовый расчёт.';
+      if (modalNote) modalNote.textContent = mode === 'us'
+        ? 'В конце сообщения автоматически добавится ваш телефон для обратной связи. Для Telegram и MAX текст копируется в буфер — вставьте его в открывшийся чат.'
+        : 'Откроется выбранный мессенджер — выберите чат (например, «Избранное») и отправьте готовое сообщение. Для MAX текст копируется в буфер.';
+      if (modalPhone) modalPhone.hidden = mode !== 'us';
+      if (phoneError) phoneError.hidden = true;
+
+      refreshSendLinks();
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('calc-modal-open');
+
+      if (mode === 'us' && phoneInput && phoneDigits.length !== 11) phoneInput.focus();
+      else if (waLink) waLink.focus();
+    }
+
+    function closeSendModal() {
+      if (!modal || !modal.classList.contains('is-open')) return;
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('calc-modal-open');
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+      lastFocused = null;
+    }
+
+    if (sendSelfBtn) sendSelfBtn.addEventListener('click', () => openSendModal('self'));
+    if (sendUsBtn) sendUsBtn.addEventListener('click', () => openSendModal('us'));
+
+    modalCloseEls.forEach(el => el.addEventListener('click', closeSendModal));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeSendModal();
+    });
 
     if (phoneInput) {
       phoneInput.addEventListener('input', () => {
         phoneDigits = normalizePhone(phoneInput.value);
         phoneInput.value = formatPhone(phoneDigits);
         if (phoneDigits.length === 11 && phoneError) phoneError.hidden = true;
-        const { selected, total } = collect();
-        refreshSendLinks(selected, total);
+        refreshSendLinks();
       });
     }
 
-    [usWa, usTg].forEach(link => {
+    [waLink, tgLink, maxLink, emailLink].forEach(link => {
       if (!link) return;
       link.addEventListener('click', (e) => {
-        if (phoneDigits.length !== 11) {
+        const messenger = link.dataset.messenger;
+
+        if (sendMode === 'us' && phoneDigits.length !== 11) {
           e.preventDefault();
           if (phoneError) phoneError.hidden = false;
           if (phoneInput) phoneInput.focus();
+          return;
+        }
+
+        // Telegram (чат по номеру) и MAX не подставляют текст в чат автоматически:
+        // открываем чат по ссылке и копируем сообщение в буфер, чтобы осталось только вставить
+        if (messenger === 'max' || (messenger === 'tg' && sendMode === 'us')) {
+          const { selfText, usText } = buildSendTexts();
+          copyToClipboard(sendMode === 'self' ? selfText : usText);
+          showToast(messenger === 'tg'
+            ? 'Чат открыт в Telegram. Текст расчёта скопирован — вставьте его в чат и отправьте.'
+            : 'Текст расчёта скопирован. Вставьте его в чат MAX и отправьте.');
         }
       });
     });
