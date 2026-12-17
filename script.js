@@ -151,8 +151,16 @@ document.addEventListener("DOMContentLoaded", function() {
     const modalTitle = document.getElementById('calc-modal-title');
     const modalSub = document.getElementById('calc-modal-sub');
     const modalNote = document.getElementById('calc-modal-note');
-    const modalPhone = document.getElementById('calc-modal-phone');
+    const modalBodyView = document.getElementById('calc-modal-body');
+    const modalSuccessView = document.getElementById('calc-modal-success');
     const modalCloseEls = document.querySelectorAll('[data-modal-close]');
+    const requestForm = document.getElementById('calc-request-block');
+    const modalDivider = document.getElementById('calc-modal-divider');
+    const nameInput = document.getElementById('calc-name');
+    const commentInput = document.getElementById('calc-comment');
+    const honeypotInput = document.getElementById('calc-honeypot');
+    const submitBtn = document.getElementById('calc-submit');
+    const formError = document.getElementById('calc-form-error');
     const waLink = document.getElementById('calc-send-wa');
     const tgLink = document.getElementById('calc-send-tg');
     const maxLink = document.getElementById('calc-send-max');
@@ -166,6 +174,13 @@ document.addEventListener("DOMContentLoaded", function() {
     const CONTACT_TG = 'https://t.me/+79242150035';   // чат по номеру телефона
     const CONTACT_MAX = 'https://max.ru/+79242095109';
     const CONTACT_EMAIL = 'cleaning.concierge@mail.ru';
+
+    // Приём заявок: Google Apps Script + Google Таблица.
+    // URL веб-приложения: Развернуть → Новое развёртывание → Веб-приложение → ссылка, заканчивающаяся на /exec
+    const APPS_SCRIPT_URL = '';
+    // Должен совпадать с константой TOKEN в google-apps-script.gs
+    const REQUEST_TOKEN = 'cleanconcierge-2026';
+
     let phoneDigits = '';
     let sendMode = 'self'; // 'self' — отправить себе, 'us' — отправить нам
     let lastFocused = null;
@@ -322,27 +337,42 @@ document.addEventListener("DOMContentLoaded", function() {
       toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 7000);
     }
 
+    function showFormError(message) {
+      if (!formError) return;
+      formError.textContent = message || '';
+      formError.hidden = !message;
+    }
+
+    function resetModalViews() {
+      showFormError('');
+      if (phoneError) phoneError.hidden = true;
+      if (modalBodyView) modalBodyView.hidden = false;
+      if (modalSuccessView) modalSuccessView.hidden = true;
+    }
+
     function openSendModal(mode) {
       if (!modal) return;
       sendMode = mode;
       lastFocused = document.activeElement;
+      resetModalViews();
 
-      if (modalTitle) modalTitle.textContent = mode === 'us' ? 'Отправить расчёт нам' : 'Отправить расчёт себе';
-      if (modalSub) modalSub.textContent = mode === 'us'
-        ? 'Укажите телефон и выберите, куда отправить расчёт.'
+      const isUs = mode === 'us';
+      if (modalTitle) modalTitle.textContent = isUs ? 'Отправить расчёт нам' : 'Отправить расчёт себе';
+      if (modalSub) modalSub.textContent = isUs
+        ? 'Заполните форму — заявка с расчётом попадёт к нам, и мы свяжемся с вами.'
         : 'Выберите мессенджер, в который отправить готовый расчёт.';
-      if (modalNote) modalNote.textContent = mode === 'us'
-        ? 'В конце сообщения автоматически добавится ваш телефон для обратной связи. Для Telegram и MAX текст копируется в буфер — вставьте его в открывшийся чат.'
+      if (modalNote) modalNote.textContent = isUs
+        ? 'Заявка с расчётом и вашим телефоном уйдёт в нашу систему приёма заявок. Если удобнее — напишите в мессенджер: текст расчёта уже готов (для Telegram и MAX он копируется в буфер).'
         : 'Откроется выбранный мессенджер — выберите чат (например, «Избранное») и отправьте готовое сообщение. Для MAX текст копируется в буфер.';
-      if (modalPhone) modalPhone.hidden = mode !== 'us';
-      if (phoneError) phoneError.hidden = true;
+      if (requestForm) requestForm.hidden = !isUs;
+      if (modalDivider) modalDivider.hidden = !isUs;
 
       refreshSendLinks();
       modal.classList.add('is-open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.classList.add('calc-modal-open');
 
-      if (mode === 'us' && phoneInput && phoneDigits.length !== 11) phoneInput.focus();
+      if (isUs && phoneInput && phoneDigits.length !== 11) phoneInput.focus();
       else if (waLink) waLink.focus();
     }
 
@@ -351,6 +381,7 @@ document.addEventListener("DOMContentLoaded", function() {
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('calc-modal-open');
+      resetModalViews();
       if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
       lastFocused = null;
     }
@@ -396,6 +427,76 @@ document.addEventListener("DOMContentLoaded", function() {
         }
       });
     });
+
+    // ===== ОТПРАВКА ЗАЯВКИ В GOOGLE ТАБЛИЦУ (Apps Script) =====
+    function collectRequestPayload() {
+      const { selected, total } = collect();
+      return {
+        token: REQUEST_TOKEN,
+        phone: formatPhone(phoneDigits),
+        name: (nameInput && nameInput.value.trim().slice(0, 80)) || '',
+        comment: (commentInput && commentInput.value.trim().slice(0, 500)) || '',
+        estimate: selected.length > 0 ? estimateLines(selected, total) : 'Услуги пока не выбраны — нужна консультация.',
+        total: selected.length > 0 ? `ОТ ${formatNum(total)} ₽` : '',
+        page: location.href,
+        honeypot: (honeypotInput && honeypotInput.value) || ''
+      };
+    }
+
+    function setSubmitting(flag) {
+      if (!submitBtn) return;
+      submitBtn.disabled = flag;
+      submitBtn.textContent = flag ? 'Отправляем…' : 'Отправить заявку';
+    }
+
+    function openSendSuccess() {
+      if (modalBodyView) modalBodyView.hidden = true;
+      if (modalSuccessView) modalSuccessView.hidden = false;
+      const closeBtn = modalSuccessView && modalSuccessView.querySelector('button');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    if (requestForm) {
+      requestForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        if (phoneDigits.length !== 11) {
+          if (phoneError) phoneError.hidden = false;
+          if (phoneInput) phoneInput.focus();
+          return;
+        }
+        if (!APPS_SCRIPT_URL) {
+          showFormError('Отправка формы пока не настроена. Напишите нам в мессенджер ниже — текст расчёта уже готов.');
+          return;
+        }
+
+        showFormError('');
+        setSubmitting(true);
+
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = controller ? setTimeout(() => controller.abort(), 15000) : null;
+
+        fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          // text/plain — «простой» запрос без CORS-preflight (Apps Script не обрабатывает OPTIONS)
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(collectRequestPayload()),
+          signal: controller ? controller.signal : undefined
+        })
+          .then(res => res.json().catch(() => ({ ok: res.ok })))
+          .then(data => {
+            if (!data || data.ok !== true) throw new Error((data && data.error) || 'server');
+            openSendSuccess();
+          })
+          .catch(() => {
+            showFormError('Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз или напишите нам в мессенджер ниже.');
+          })
+          .finally(() => {
+            if (timer) clearTimeout(timer);
+            setSubmitting(false);
+          });
+      });
+    }
 
     calcRoot.addEventListener('click', (e) => {
       const btn = e.target.closest('.qty-btn');

@@ -104,18 +104,44 @@
     <button type="button" class="calc-modal__close" data-modal-close aria-label="Закрыть окно">×</button>
     <h3 class="calc-modal__title" id="calc-modal-title">Отправить расчёт</h3>
     <p class="calc-modal__sub" id="calc-modal-sub"></p>
-    <div class="calc-modal__phone" id="calc-modal-phone">
-      <label class="calc-send-title" for="calc-phone">Ваш телефон для обратной связи</label>
-      <input type="tel" class="calc-phone-input" id="calc-phone" placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel">
-      <p class="calc-error" id="calc-phone-error" hidden>Укажите корректный номер телефона — 11 цифр</p>
+
+    <div class="calc-modal__body" id="calc-modal-body">
+      <form class="calc-form" id="calc-request-block" novalidate>
+        <input type="text" class="calc-honeypot" id="calc-honeypot" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="calc-form-row">
+          <label class="calc-send-title" for="calc-phone">Телефон для обратной связи *</label>
+          <input type="tel" class="calc-phone-input" id="calc-phone" placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel">
+          <p class="calc-error" id="calc-phone-error" hidden>Укажите корректный номер телефона — 11 цифр</p>
+        </div>
+        <div class="calc-form-row">
+          <label class="calc-send-title" for="calc-name">Ваше имя</label>
+          <input type="text" class="calc-text-input" id="calc-name" placeholder="Как к вам обращаться" maxlength="80" autocomplete="name">
+        </div>
+        <div class="calc-form-row">
+          <label class="calc-send-title" for="calc-comment">Комментарий или адрес</label>
+          <textarea class="calc-textarea" id="calc-comment" rows="2" placeholder="Удобное время, адрес, пожелания" maxlength="500"></textarea>
+        </div>
+        <p class="calc-error" id="calc-form-error" hidden></p>
+        <button type="submit" class="btn btn--primary calc-submit" id="calc-submit">Отправить заявку</button>
+        <p class="calc-consent">Отправляя заявку, вы соглашаетесь на обработку персональных данных.</p>
+      </form>
+
+      <div class="calc-modal__divider" id="calc-modal-divider"><span>или напишите нам</span></div>
+
+      <div class="calc-modal__options">
+        <a href="#" target="_blank" rel="noopener" class="btn btn--ghost" id="calc-send-wa" data-messenger="wa">WhatsApp</a>
+        <a href="#" target="_blank" rel="noopener" class="btn btn--tg" id="calc-send-tg" data-messenger="tg">Telegram</a>
+        <a href="#" target="_blank" rel="noopener" class="btn btn--ghost" id="calc-send-max" data-messenger="max">MAX</a>
+        <a href="#" class="btn btn--ghost" id="calc-send-email" data-messenger="email">Почта</a>
+      </div>
+      <p class="calc-note" id="calc-modal-note"></p>
     </div>
-    <div class="calc-modal__options">
-      <a href="#" target="_blank" rel="noopener" class="btn btn--ghost" id="calc-send-wa" data-messenger="wa">WhatsApp</a>
-      <a href="#" target="_blank" rel="noopener" class="btn btn--tg" id="calc-send-tg" data-messenger="tg">Telegram</a>
-      <a href="#" target="_blank" rel="noopener" class="btn btn--ghost" id="calc-send-max" data-messenger="max">MAX</a>
-      <a href="#" class="btn btn--ghost" id="calc-send-email" data-messenger="email">Почта</a>
+
+    <div class="calc-modal__success" id="calc-modal-success" hidden>
+      <div class="calc-modal__success-icon">✓</div>
+      <p>Заявка отправлена! Мы свяжемся с вами в течение 15 минут.</p>
+      <button type="button" class="btn btn--primary" data-modal-close>Закрыть</button>
     </div>
-    <p class="calc-note" id="calc-modal-note"></p>
   </div>
 </div>
 <div class="calc-toast" id="calc-toast" role="status" aria-live="polite"></div>
