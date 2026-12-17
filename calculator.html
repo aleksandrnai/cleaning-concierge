@@ -23,7 +23,7 @@
       <a href="calculator.html">Калькулятор</a>
       <a href="winter.html">Зимний сезон</a>
       <a href="summer.html">Летний сезон</a>
-      <a href="#cta">Оставить заявку</a>
+      <a href="index.html#cta">Оставить заявку</a>
     </nav>
     <button type="button" class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -64,8 +64,27 @@
           <div class="sum-total" id="calc-total"><span class="ot">ОТ</span><span id="calc-total-value">0</span> ₽</div>
         </div>
         <div class="sum-buttons">
-          <a href="#" target="_blank" rel="noopener" class="btn btn--primary" id="calc-wa">Отправить расчёт в WhatsApp</a>
-          <a href="https://t.me/+79242150035" target="_blank" rel="noopener" class="btn btn--tg" id="calc-tg">Отправить расчёт в Telegram</a>
+          <button type="button" class="btn btn--ghost" id="calc-send-self" aria-expanded="false" aria-controls="calc-self-panel">Отправить расчёт себе</button>
+          <div class="calc-send-panel" id="calc-self-panel">
+            <div class="calc-send-title">Куда отправить</div>
+            <div class="calc-send-options">
+              <a href="#" target="_blank" rel="noopener" class="btn btn--ghost" id="calc-self-wa">WhatsApp</a>
+              <a href="#" target="_blank" rel="noopener" class="btn btn--tg" id="calc-self-tg">Telegram</a>
+            </div>
+            <p class="calc-note">Откроется выбранный мессенджер — останется выбрать чат и отправить готовое сообщение.</p>
+          </div>
+          <button type="button" class="btn btn--primary" id="calc-send-us" aria-expanded="false" aria-controls="calc-us-panel">Отправить расчёт нам</button>
+          <div class="calc-send-panel" id="calc-us-panel">
+            <div class="calc-send-title">Ваш телефон для обратной связи</div>
+            <input type="tel" class="calc-phone-input" id="calc-phone" placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel" aria-label="Ваш номер телефона">
+            <p class="calc-error" id="calc-phone-error" hidden>Укажите корректный номер телефона — 11 цифр</p>
+            <div class="calc-send-title">Куда отправить</div>
+            <div class="calc-send-options">
+              <a href="#" target="_blank" rel="noopener" class="btn btn--ghost" id="calc-us-wa">WhatsApp</a>
+              <a href="#" target="_blank" rel="noopener" class="btn btn--tg" id="calc-us-tg">Telegram</a>
+            </div>
+            <p class="calc-note">В конце сообщения автоматически добавится ваш номер — мы свяжемся с вами для уточнения деталей.</p>
+          </div>
           <button type="button" class="btn btn--ghost" id="calc-reset">Сбросить всё</button>
         </div>
         <p class="calc-note">* Расчёт предварительный. Точная стоимость определяется мастером после осмотра. Услуги «по запросу» — уточняйте в мессенджерах.</p>
@@ -73,19 +92,6 @@
     </div>
   </div>
 </section>
-
-<div class="wrap reveal" id="cta">
-  <div class="cta-banner">
-    <h2>Оставить заявку</h2>
-    <p>Выберите удобный мессенджер — мы ответим в течение 15 минут, уточним детали, назовём цену и подберём удобное время.</p>
-    <div class="cta-row">
-      <a href="https://wa.me/79242150035" target="_blank" rel="noopener" class="btn btn--ghost">WhatsApp</a>
-      <a href="https://t.me/+79242150035" target="_blank" rel="noopener" class="btn btn--tg">Telegram</a>
-      <a href="https://max.ru/+79242095109" target="_blank" rel="noopener" class="btn btn--ghost">MAX</a>
-      <a href="tel:+79242150035" class="btn btn--ghost">Позвонить</a>
-    </div>
-  </div>
-</div>
 
 <footer class="footer">
   <div class="wrap">

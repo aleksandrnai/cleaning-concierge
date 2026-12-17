@@ -145,8 +145,21 @@ document.addEventListener("DOMContentLoaded", function() {
     const sumList = document.getElementById('sum-list');
     const totalValue = document.getElementById('calc-total-value');
     const resetBtn = document.getElementById('calc-reset');
-    const waBtn = document.getElementById('calc-wa');
-    const tgBtn = document.getElementById('calc-tg');
+    const sendSelfBtn = document.getElementById('calc-send-self');
+    const sendUsBtn = document.getElementById('calc-send-us');
+    const selfPanel = document.getElementById('calc-self-panel');
+    const usPanel = document.getElementById('calc-us-panel');
+    const selfWa = document.getElementById('calc-self-wa');
+    const selfTg = document.getElementById('calc-self-tg');
+    const usWa = document.getElementById('calc-us-wa');
+    const usTg = document.getElementById('calc-us-tg');
+    const phoneInput = document.getElementById('calc-phone');
+    const phoneError = document.getElementById('calc-phone-error');
+
+    const SITE_URL = 'https://cleaning-concierge.ru';
+    const CONTACT_WA = '79242150035';
+    const CONTACT_TG = 'https://t.me/+79242150035';
+    let phoneDigits = '';
 
     function formatNum(n) { return n.toLocaleString('ru-RU'); }
 
@@ -174,10 +187,10 @@ document.addEventListener("DOMContentLoaded", function() {
     renderCategory('floors');
     renderCategory('windows');
 
-    function updateSummary() {
+    function collect() {
       const allItems = Object.values(calcData).flat();
-      let total = 0;
       const selected = [];
+      let total = 0;
       allItems.forEach(item => {
         const qty = state[item.id] || 0;
         if (qty > 0) {
@@ -186,6 +199,60 @@ document.addEventListener("DOMContentLoaded", function() {
           selected.push({ ...item, qty, sum });
         }
       });
+      return { selected, total };
+    }
+
+    function estimateLines(selected, total) {
+      return selected.map(i => `- ${i.name} — ${i.qty} ${i.unit} × ${formatNum(i.price)} ₽ = ${formatNum(i.sum)} ₽`).join('\n')
+        + `\n\nПредварительный итог: ОТ ${formatNum(total)} ₽`;
+    }
+
+    // Сообщение «себе» — только смета, без данных заказчика
+    function buildSelfText(selected, total) {
+      let text = 'Расчёт стоимости услуг — Клининг Консьерж\n\n';
+      text += selected.length > 0 ? estimateLines(selected, total) : 'Услуги пока не выбраны.';
+      text += '\n\nРасчёт предварительный: точную стоимость мастер называет после осмотра.';
+      return text;
+    }
+
+    // Сообщение «нам» — смета + телефон заказчика в самом конце
+    function buildUsText(selected, total, phone) {
+      let text = 'Здравствуйте! Хочу заказать услуги по расчёту из калькулятора:\n\n';
+      text += selected.length > 0 ? estimateLines(selected, total) : 'Услуги пока не выбраны — нужна консультация.';
+      text += `\n\nМой телефон для обратной связи: ${phone || 'не указан'}`;
+      return text;
+    }
+
+    function normalizePhone(raw) {
+      let digits = (raw || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits[0] === '8') digits = '7' + digits.slice(1);
+      if (digits[0] !== '7') digits = '7' + digits;
+      return digits.slice(0, 11);
+    }
+
+    function formatPhone(digits) {
+      if (!digits) return '';
+      let out = '+7';
+      if (digits.length > 1) out += ` (${digits.slice(1, 4)}`;
+      if (digits.length >= 5) out += `) ${digits.slice(4, 7)}`;
+      if (digits.length >= 8) out += `-${digits.slice(7, 9)}`;
+      if (digits.length >= 10) out += `-${digits.slice(9, 11)}`;
+      return out;
+    }
+
+    function refreshSendLinks(selected, total) {
+      const selfText = buildSelfText(selected, total);
+      if (selfWa) selfWa.href = `https://wa.me/?text=${encodeURIComponent(selfText + '\n\n' + SITE_URL)}`;
+      if (selfTg) selfTg.href = `https://t.me/share/url?url=${encodeURIComponent(SITE_URL)}&text=${encodeURIComponent(selfText)}`;
+
+      const usText = buildUsText(selected, total, formatPhone(phoneDigits));
+      if (usWa) usWa.href = `https://wa.me/${CONTACT_WA}?text=${encodeURIComponent(usText)}`;
+      if (usTg) usTg.href = `https://t.me/share/url?url=${encodeURIComponent(CONTACT_TG)}&text=${encodeURIComponent(usText)}`;
+    }
+
+    function updateSummary() {
+      const { selected, total } = collect();
 
       if (selected.length === 0) {
         sumList.innerHTML = `<div class="sum-empty">Пока ничего не выбрано. Нажмите «+» напротив нужной услуги слева.</div>`;
@@ -199,19 +266,46 @@ document.addEventListener("DOMContentLoaded", function() {
       }
 
       totalValue.textContent = formatNum(total);
-
-      let text = 'Здравствуйте! Хочу уточнить расчёт по услугам:\n';
-      if (selected.length > 0) {
-        text += selected.map(i => `- ${i.name} — ${i.qty} ${i.unit} × ${formatNum(i.price)} ₽ = ${formatNum(i.sum)} ₽`).join('\n');
-        text += `\n\nПредварительный итог: ОТ ${formatNum(total)} ₽`;
-      } else {
-        text = 'Здравствуйте! Хочу получить расчёт стоимости услуг.';
-      }
-      text += `\n\nСвязаться с нами в Telegram: https://t.me/+79242150035`;
-
-      if (waBtn) waBtn.href = `https://wa.me/79242150035?text=${encodeURIComponent(text)}`;
-      if (tgBtn) tgBtn.href = `https://t.me/share/url?url=${encodeURIComponent('https://cleaning-concierge.ru')}&text=${encodeURIComponent(text)}`;
+      refreshSendLinks(selected, total);
     }
+
+    function togglePanel(panel, btn) {
+      if (!panel || !btn) return;
+      const isOpen = panel.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    if (sendSelfBtn) {
+      sendSelfBtn.addEventListener('click', () => togglePanel(selfPanel, sendSelfBtn));
+    }
+
+    if (sendUsBtn) {
+      sendUsBtn.addEventListener('click', () => {
+        togglePanel(usPanel, sendUsBtn);
+        if (usPanel && usPanel.classList.contains('is-open') && phoneInput) phoneInput.focus();
+      });
+    }
+
+    if (phoneInput) {
+      phoneInput.addEventListener('input', () => {
+        phoneDigits = normalizePhone(phoneInput.value);
+        phoneInput.value = formatPhone(phoneDigits);
+        if (phoneDigits.length === 11 && phoneError) phoneError.hidden = true;
+        const { selected, total } = collect();
+        refreshSendLinks(selected, total);
+      });
+    }
+
+    [usWa, usTg].forEach(link => {
+      if (!link) return;
+      link.addEventListener('click', (e) => {
+        if (phoneDigits.length !== 11) {
+          e.preventDefault();
+          if (phoneError) phoneError.hidden = false;
+          if (phoneInput) phoneInput.focus();
+        }
+      });
+    });
 
     calcRoot.addEventListener('click', (e) => {
       const btn = e.target.closest('.qty-btn');
