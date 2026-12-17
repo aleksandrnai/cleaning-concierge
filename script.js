@@ -369,58 +369,113 @@ document.addEventListener("DOMContentLoaded", function() {
 
     let currentSeason = getSeason();
 
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    // Зимний снег: три плана — дальний (мелкий), средний и ближний (крупное боке)
+    function createWinterParticle() {
+      const r = Math.random();
+      const layer = r < 0.45 ? 0 : (r < 0.8 ? 1 : 2);
+      const p = {
+        x: Math.random() * width, y: Math.random() * height,
+        phase: Math.random() * Math.PI * 2, layer
+      };
+      if (layer === 0) {
+        p.size = Math.random() * 0.8 + 0.8;
+        p.speedY = Math.random() * 0.5 + 0.5;
+        p.speedX = (Math.random() - 0.5) * 0.4;
+        p.alpha = 0.35;
+      } else if (layer === 1) {
+        p.size = Math.random() * 1.2 + 1.6;
+        p.speedY = Math.random() * 0.9 + 1.1;
+        p.speedX = (Math.random() - 0.5) * 0.8;
+        p.alpha = 0.6;
+      } else {
+        p.size = Math.random() * 2.2 + 3;
+        p.speedY = Math.random() * 1 + 2.1;
+        p.speedX = (Math.random() - 0.5) * 1.2;
+        p.alpha = 0.8;
+      }
+      return p;
+    }
+
     function initParticles() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      particles = Array.from({ length: 60 }, () => {
-        let p = {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      particles = Array.from({ length: currentSeason === 'winter' ? 95 : 60 }, () => {
+        if (currentSeason === 'winter') return createWinterParticle();
+        return {
           x: Math.random() * width, y: Math.random() * height,
           size: Math.random() * 2 + 1,
           speedY: Math.random() * 0.5 + 0.2,
           speedX: (Math.random() - 0.5) * 0.5,
           phase: Math.random() * Math.PI * 2
         };
-        if (currentSeason === 'winter') {
-          p.size = Math.random() * 3 + 1.5;
-          p.speedY = Math.random() * 2 + 1;
-          p.speedX = Math.random() * 2 - 0.5;
-        }
-        return p;
       });
     }
 
-    function animateParticles() {
+    function drawParticles(now) {
+      const t = now || 0;
       ctx.clearRect(0, 0, width, height);
       particles.forEach(p => {
         p.phase += 0.02;
         const twinkle = (Math.sin(p.phase) * 0.5 + 0.5) * 0.7;
         if (currentSeason === 'winter') {
+          // порывы ветра + мягкое покачивание
+          const gust = Math.sin(t / 900 + p.phase * 0.5) * 0.8;
           p.y += p.speedY;
-          p.x += p.speedX + Math.sin(p.phase) * 0.5;
-          if (p.y > height + 10) { p.y = -10; p.x = Math.random() * width; }
-          ctx.fillStyle = `rgba(255,255,255,${twinkle})`;
+          p.x += p.speedX + gust + Math.sin(p.phase) * 0.3;
+          if (p.y > height + 12) { p.y = -12; p.x = Math.random() * width; }
+          if (p.layer === 2) {
+            // ближние крупные хлопья — мягкое боке через радиальный градиент
+            const radius = p.size * 2;
+            const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius);
+            g.addColorStop(0, `rgba(255,255,255,${p.alpha})`);
+            g.addColorStop(0.5, `rgba(255,255,255,${p.alpha * 0.5})`);
+            g.addColorStop(1, 'rgba(255,255,255,0)');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillStyle = `rgba(255,255,255,${(Math.sin(p.phase) * 0.35 + 0.65) * p.alpha})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
         } else if (currentSeason === 'summer') {
           p.y -= p.speedY * 0.5;
           p.x += Math.sin(p.phase) * 1.5;
           if (p.y < -10) p.y = height + 10;
           ctx.fillStyle = `rgba(255,230,100,${twinkle})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
         } else {
           p.y -= p.speedY;
           p.x += p.speedX;
           if (p.y < -10) p.y = height + 10;
           ctx.fillStyle = `rgba(255,90,30,${twinkle})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
         }
-        if (p.x < -10) p.x = width + 10;
-        if (p.x > width + 10) p.x = -10;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
+        if (p.x < -12) p.x = width + 12;
+        if (p.x > width + 12) p.x = -12;
       });
+    }
+
+    function animateParticles(now) {
+      drawParticles(now);
       requestAnimationFrame(animateParticles);
     }
 
     window.addEventListener('resize', initParticles);
     initParticles();
-    animateParticles();
+    if (reducedMotion) drawParticles(0);
+    else animateParticles();
   }
 });
